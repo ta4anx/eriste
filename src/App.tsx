@@ -10,8 +10,9 @@ import {
   Settings,
   X,
 } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AddVenueModal } from './components/AddVenueModal';
+import { AdminDashboard } from './components/AdminDashboard';
 import { AuditModal } from './components/AuditModal';
 import { EditVenueModal } from './components/EditVenueModal';
 import { ExplorePanel } from './components/ExplorePanel';
@@ -30,6 +31,9 @@ export function App() {
   const {
     venues,
     hasCustomEdits,
+    syncStatus,
+    lastSyncedAt,
+    refreshVenues,
     confirmFeature,
     updateFeatureAudit,
     addVenue,
@@ -58,6 +62,7 @@ export function App() {
   const [editingVenueId, setEditingVenueId] = useState<string | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isLegalOpen, setIsLegalOpen] = useState(false);
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isFooterVisible, setIsFooterVisible] = useState(true);
 
   const [isPickingLocation, setIsPickingLocation] = useState(false);
@@ -75,6 +80,48 @@ export function App() {
     setAnnouncement('');
     window.setTimeout(() => setAnnouncement(message), 40);
   }, []);
+
+  // İpucu göstermeden yalnızca geniş ekranda 'u' tuşuyla Admin & İstatistik panelini aç/kapat
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+      }
+      if (event.key.toLowerCase() !== 'u') {
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (
+        isSettingsOpen ||
+        isLegalOpen ||
+        isAddModalOpen ||
+        auditTarget !== null ||
+        editingVenueId !== null
+      ) {
+        return;
+      }
+      event.preventDefault();
+      setIsAdminOpen((prev) => !prev);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [
+    auditTarget,
+    editingVenueId,
+    isAddModalOpen,
+    isLegalOpen,
+    isSettingsOpen,
+  ]);
 
   const selectedVenue = useMemo(
     () => venues.find((venue) => venue.id === selectedVenueId) ?? null,
@@ -586,6 +633,31 @@ export function App() {
       />
 
       <LegalView isOpen={isLegalOpen} onClose={() => setIsLegalOpen(false)} />
+
+      <AdminDashboard
+        isOpen={isAdminOpen}
+        venues={venues}
+        syncStatus={syncStatus}
+        lastSyncedAt={lastSyncedAt}
+        onRefresh={() => {
+          void refreshVenues();
+        }}
+        onClose={() => setIsAdminOpen(false)}
+        onInspectVenue={(venueId) => {
+          setIsAdminOpen(false);
+          setShowWelcome(false);
+          setSelectedVenueId(venueId);
+          setMobileExploreTab('map');
+        }}
+        onEditVenue={(venueId) => setEditingVenueId(venueId)}
+        onDeleteVenue={handleDeleteVenue}
+        onStartAddVenue={() => {
+          setShowWelcome(false);
+          setAppMode('contribute');
+          handleStartAddVenue();
+        }}
+        onExportJson={exportVenuesJson}
+      />
     </>
   );
 }

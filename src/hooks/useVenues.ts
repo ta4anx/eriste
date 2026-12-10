@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   FEATURE_KEYS,
   calculateElevatorQualityFromLabel,
@@ -17,7 +17,17 @@ import type {
 } from '../core/types';
 import seedVenues from '../data/venues.json';
 
-const STORAGE_KEY = 'eriste_venues_v2';
+const STORAGE_KEY = 'eriste_venues_v3';
+
+export const SEED_VENUE_IDS: ReadonlySet<string> = new Set(
+  (seedVenues as Venue[]).map((v) => v.id),
+);
+
+export function isSeedVenue(venueId: string): boolean {
+  return SEED_VENUE_IDS.has(venueId);
+}
+
+export type SyncStatus = 'syncing' | 'kv-live' | 'local-only';
 
 export interface FeatureAuditUpdateInput {
   exists: boolean;
@@ -53,6 +63,16 @@ export interface AddFeedbackInput {
   profile: UserProfile;
   guideDogFriendly?: boolean;
   comment: string;
+}
+
+interface RemoteVenuesPayload {
+  storageMode: 'kv' | 'unconfigured';
+  communityVenues: Venue[];
+  seedFeedbacks: Record<
+    string,
+    { guideDogPolicy?: GuideDogPolicy; feedbacks: UserFeedbackItem[] }
+  >;
+  updatedAt?: string;
 }
 
 function cloneSeedVenues(): Venue[] {
@@ -150,6 +170,38 @@ function parseVenueList(value: unknown): Venue[] | null {
   return result;
 }
 
+/**
+ * İlk 15 referans mekanı her zaman sabit ve salt okunur tutar;
+ * yalnızca geri bildirim/rehber köpek gözlemlerini ve topluluk mekanlarını birleştirir.
+ */
+function mergeVenuesWithSeedProtection(
+  communityVenues: Venue[],
+  seedFeedbacks: Record<
+    string,
+    { guideDogPolicy?: GuideDogPolicy; feedbacks: UserFeedbackItem[] }
+  > = {},
+): Venue[] {
+  const lockedSeeds = cloneSeedVenues().map((seed) => {
+    const remoteOverlay = seedFeedbacks[seed.id];
+    if (!remoteOverlay) {
+      return seed;
+    }
+    const baseIds = new Set((seed.feedbacks ?? []).map((f) => f.id));
+    const extraFeedbacks = (remoteOverlay.feedbacks ?? []).filter(
+      (f) => !baseIds.has(f.id),
+    );
+    return {
+      ...seed,
+      guideDogPolicy:
+        remoteOverlay.guideDogPolicy ?? seed.guideDogPolicy ?? 'unknown',
+      feedbacks: [...extraFeedbacks, ...(seed.feedbacks ?? [])],
+    };
+  });
+
+  const cleanCommunity = communityVenues.filter((v) => !isSeedVenue(v.id));
+  return [...lockedSeeds, ...cleanCommunity];
+}
+
 function loadInitialVenues(): { venues: Venue[]; hasCustomEdits: boolean } {
   if (typeof window === 'undefined') {
     return { venues: cloneSeedVenues(), hasCustomEdits: false };
@@ -162,7 +214,21 @@ function loadInitialVenues(): { venues: Venue[]; hasCustomEdits: boolean } {
     }
     const parsed = parseVenueList(JSON.parse(raw));
     if (parsed) {
-      return { venues: parsed, hasCustomEdits: true };
+      const seedFeedbacks: Record<
+        string,
+        { guideDogPolicy?: GuideDogPolicy; feedbacks: UserFeedbackItem[] }
+      > = {};
+      for (const item of parsed) {
+        if (isSeedVenue(item.id)) {
+          seedFeedbacks[item.id] = {
+            guideDogPolicy: item.guideDogPolicy,
+            feedbacks: item.feedbacks ?? [],
+          };
+        }
+      }
+      const community = parsed.filter((v) => !isSeedVenue(v.id));
+      const merged = mergeVenuesWithSeedProtection(community, seedFeedbacks);
+      return { venues: merged, hasCustomEdits: community.length > 0 };
     }
   } catch {
     // Bozuk localStorage verisi durumunda seed veriye geri dön
@@ -261,34 +327,108 @@ export function useVenues() {
   const [hasCustomEdits, setHasCustomEdits] = useState<boolean>(
     initialState.hasCustomEdits,
   );
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('syncing');
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+
+  const refreshVenues = useCallback(async () => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    try {
+      const response = await window.fetch('/api/venues', {
+        cache: 'no-store',
+      });
+      if (!response.ok) {
+        setSyncStatus('local-only');
+        return;
+      }
+      const contentType = response.headers.get('content-type') ?? '';
+      if (!contentType.includes('application/json')) {
+        setSyncStatus('local-only');
+        return;
+      }
+
+      const payload = (await response.json()) as RemoteVenuesPayload;
+      if (payload.storageMode !== 'kv') {
+        setSyncStatus('local-only');
+        return;
+      }
+
+      const normalizedCommunity =
+        parseVenueList(payload.communityVenues) ?? [];
+      const merged = mergeVenuesWithSeedProtection(
+        normalizedCommunity,
+        payload.seedFeedbacks ?? {},
+      );
+
+      setVenues(merged);
+      saveVenuesToStorage(merged);
+      setHasCustomEdits(normalizedCommunity.length > 0);
+      setSyncStatus('kv-live');
+      setLastSyncedAt(payload.updatedAt ?? new Date().toISOString());
+    } catch {
+      setSyncStatus('local-only');
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshVenues();
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void refreshVenues();
+      }
+    }, 20000);
+    return () => window.clearInterval(interval);
+  }, [refreshVenues]);
 
   const confirmFeature = useCallback(
     (venueId: string, feature: FeatureKey) => {
+      if (isSeedVenue(venueId)) {
+        return;
+      }
       const now = new Date();
+      let updatedTarget: Venue | null = null;
+
       setVenues((prev) => {
         const next = prev.map((venue) => {
           if (venue.id !== venueId) {
             return venue;
           }
-          return {
+          updatedTarget = {
             ...venue,
             features: {
               ...venue.features,
               [feature]: confirmFeatureActive(venue.features[feature], now),
             },
           };
+          return updatedTarget;
         });
         saveVenuesToStorage(next);
         return next;
       });
       setHasCustomEdits(true);
+
+      if (updatedTarget) {
+        void window
+          .fetch(`/api/venues/${encodeURIComponent(venueId)}`, {
+            method: 'PUT',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ venue: updatedTarget }),
+          })
+          .catch(() => {});
+      }
     },
     [],
   );
 
   const updateFeatureAudit = useCallback(
     (venueId: string, feature: FeatureKey, input: FeatureAuditUpdateInput) => {
+      if (isSeedVenue(venueId)) {
+        return;
+      }
       const nowIso = new Date().toISOString();
+      let updatedTarget: Venue | null = null;
+
       setVenues((prev) => {
         const next = prev.map((venue) => {
           if (venue.id !== venueId) {
@@ -302,18 +442,29 @@ export function useVenues() {
             currentAudit.verificationCount + 1,
           );
 
-          return {
+          updatedTarget = {
             ...venue,
             features: {
               ...venue.features,
               [feature]: updatedAudit,
             },
           };
+          return updatedTarget;
         });
         saveVenuesToStorage(next);
         return next;
       });
       setHasCustomEdits(true);
+
+      if (updatedTarget) {
+        void window
+          .fetch(`/api/venues/${encodeURIComponent(venueId)}`, {
+            method: 'PUT',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ venue: updatedTarget }),
+          })
+          .catch(() => {});
+      }
     },
     [],
   );
@@ -345,17 +496,37 @@ export function useVenues() {
       return next;
     });
     setHasCustomEdits(true);
+
+    void window
+      .fetch('/api/venues', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ venue: createdVenue }),
+      })
+      .then((res) => {
+        if (res.ok) {
+          setSyncStatus('kv-live');
+          setLastSyncedAt(new Date().toISOString());
+        }
+      })
+      .catch(() => {});
+
     return createdVenue;
   }, []);
 
   const updateVenueDetails = useCallback(
     (venueId: string, input: UpdateVenueDetailsInput) => {
+      if (isSeedVenue(venueId)) {
+        return;
+      }
+      let updatedTarget: Venue | null = null;
+
       setVenues((prev) => {
         const next = prev.map((venue) => {
           if (venue.id !== venueId) {
             return venue;
           }
-          return {
+          updatedTarget = {
             ...venue,
             name: input.name.trim(),
             category: input.category,
@@ -365,11 +536,22 @@ export function useVenues() {
               input.guideDogPolicy ?? venue.guideDogPolicy ?? 'unknown',
             notes: input.notes?.trim() ? input.notes.trim() : undefined,
           };
+          return updatedTarget;
         });
         saveVenuesToStorage(next);
         return next;
       });
       setHasCustomEdits(true);
+
+      if (updatedTarget) {
+        void window
+          .fetch(`/api/venues/${encodeURIComponent(venueId)}`, {
+            method: 'PUT',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ venue: updatedTarget }),
+          })
+          .catch(() => {});
+      }
     },
     [],
   );
@@ -387,21 +569,22 @@ export function useVenues() {
         createdAt: new Date().toISOString(),
       };
 
+      const derivedPolicy: GuideDogPolicy | undefined =
+        input.guideDogFriendly === true
+          ? 'welcome'
+          : input.guideDogFriendly === false
+            ? 'restricted'
+            : undefined;
+
       setVenues((prev) => {
         const next = prev.map((venue) => {
           if (venue.id !== venueId) {
             return venue;
           }
-          let nextPolicy = venue.guideDogPolicy ?? 'unknown';
-          if (input.guideDogFriendly === true) {
-            nextPolicy = 'welcome';
-          } else if (input.guideDogFriendly === false) {
-            nextPolicy = 'restricted';
-          }
-
           return {
             ...venue,
-            guideDogPolicy: nextPolicy,
+            guideDogPolicy:
+              derivedPolicy ?? venue.guideDogPolicy ?? 'unknown',
             feedbacks: [newItem, ...(venue.feedbacks ?? [])],
           };
         });
@@ -409,17 +592,37 @@ export function useVenues() {
         return next;
       });
       setHasCustomEdits(true);
+
+      void window
+        .fetch(`/api/venues/${encodeURIComponent(venueId)}/feedback`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            feedback: newItem,
+            ...(derivedPolicy ? { guideDogPolicy: derivedPolicy } : {}),
+          }),
+        })
+        .catch(() => {});
     },
     [],
   );
 
   const deleteVenue = useCallback((venueId: string) => {
+    if (isSeedVenue(venueId)) {
+      return;
+    }
     setVenues((prev) => {
       const next = prev.filter((venue) => venue.id !== venueId);
       saveVenuesToStorage(next);
       return next;
     });
     setHasCustomEdits(true);
+
+    void window
+      .fetch(`/api/venues/${encodeURIComponent(venueId)}`, {
+        method: 'DELETE',
+      })
+      .catch(() => {});
   }, []);
 
   const importVenues = useCallback(
@@ -435,10 +638,12 @@ export function useVenues() {
               'Geçersiz JSON formatı: En az bir geçerli ERİŞTE mekan kaydı içermelidir.',
           };
         }
-        saveVenuesToStorage(parsed);
-        setVenues(parsed);
-        setHasCustomEdits(true);
-        return { ok: true, count: parsed.length };
+        const communityOnly = parsed.filter((v) => !isSeedVenue(v.id));
+        const merged = mergeVenuesWithSeedProtection(communityOnly);
+        saveVenuesToStorage(merged);
+        setVenues(merged);
+        setHasCustomEdits(communityOnly.length > 0);
+        return { ok: true, count: communityOnly.length };
       } catch {
         return {
           ok: false,
@@ -458,11 +663,15 @@ export function useVenues() {
     clearVenuesFromStorage();
     setVenues(cloneSeedVenues());
     setHasCustomEdits(false);
-  }, []);
+    void refreshVenues();
+  }, [refreshVenues]);
 
   return {
     venues,
     hasCustomEdits,
+    syncStatus,
+    lastSyncedAt,
+    refreshVenues,
     confirmFeature,
     updateFeatureAudit,
     addVenue,

@@ -4,6 +4,7 @@ import {
   ChevronUp,
   Clock,
   Dog,
+  Lock,
   MapPin,
   MessageSquarePlus,
   Minus,
@@ -35,7 +36,7 @@ import type {
   Venue,
 } from '../core/types';
 import { buildVenueSpeechSummary, useSpeech } from '../hooks/useSpeech';
-import type { AddFeedbackInput } from '../hooks/useVenues';
+import { type AddFeedbackInput, isSeedVenue } from '../hooks/useVenues';
 
 interface VenueDrawerProps {
   venue: Venue | null;
@@ -138,6 +139,7 @@ export function VenueDrawer({
   const roundedConfidence = Math.round(scoreResult.confidencePercent);
   const guideDogPolicy = venue.guideDogPolicy ?? 'unknown';
   const guideDogMeta = GUIDE_DOG_META[guideDogPolicy];
+  const isReadOnlySeed = isSeedVenue(venue.id);
 
   const primaryFeatures = FEATURE_KEYS.filter(
     (k) => scoreResult.breakdown[k].baseWeight > 0,
@@ -312,32 +314,39 @@ export function VenueDrawer({
                 : formatDaysAgo(item.daysSinceVerification)}
             </span>
 
-            <div className="flex items-center gap-1.5">
-              {onOpenAudit && (
-                <button
-                  type="button"
-                  onClick={() => onOpenAudit(venue.id, featureKey)}
-                  className="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2 py-1 text-[11px] font-semibold text-stone-800 transition hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-                >
-                  <Wrench className="h-3 w-3" aria-hidden="true" />
-                  <span>Ölç / Güncelle</span>
-                </button>
-              )}
-              {!item.notApplicable && (
-                <button
-                  type="button"
-                  onClick={() => handleConfirm(featureKey)}
-                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
-                    isJustConfirmed
-                      ? 'bg-emerald-800 text-white'
-                      : 'bg-stone-900 text-white hover:bg-stone-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white'
-                  }`}
-                >
-                  <Check className="h-3 w-3" aria-hidden="true" />
-                  <span>{isJustConfirmed ? 'Teyit Edildi' : 'Aktif Teyit'}</span>
-                </button>
-              )}
-            </div>
+            {isReadOnlySeed ? (
+              <span className="inline-flex items-center gap-1 text-[10px] font-medium text-stone-400 dark:text-slate-500">
+                <Lock className="h-2.5 w-2.5" aria-hidden="true" />
+                Salt okunur referans
+              </span>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                {onOpenAudit && (
+                  <button
+                    type="button"
+                    onClick={() => onOpenAudit(venue.id, featureKey)}
+                    className="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2 py-1 text-[11px] font-semibold text-stone-800 transition hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                  >
+                    <Wrench className="h-3 w-3" aria-hidden="true" />
+                    <span>Ölç / Güncelle</span>
+                  </button>
+                )}
+                {!item.notApplicable && (
+                  <button
+                    type="button"
+                    onClick={() => handleConfirm(featureKey)}
+                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                      isJustConfirmed
+                        ? 'bg-emerald-800 text-white'
+                        : 'bg-stone-900 text-white hover:bg-stone-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white'
+                    }`}
+                  >
+                    <Check className="h-3 w-3" aria-hidden="true" />
+                    <span>{isJustConfirmed ? 'Teyit Edildi' : 'Aktif Teyit'}</span>
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -409,7 +418,16 @@ export function VenueDrawer({
             </button>
           )}
 
-          {mode === 'contribute' && (onEditVenue || onDeleteVenue) && (
+          {mode === 'contribute' && isReadOnlySeed && (
+            <span className="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-stone-50 px-2 py-1 text-[11px] font-semibold text-stone-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              <Lock className="h-3 w-3" aria-hidden="true" />
+              <span>Referans Mekan (Salt Okunur)</span>
+            </span>
+          )}
+
+          {mode === 'contribute' &&
+            !isReadOnlySeed &&
+            (onEditVenue || onDeleteVenue) && (
             <div className="flex items-center gap-1.5">
               {onEditVenue && (
                 <button

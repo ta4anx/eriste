@@ -2,6 +2,7 @@ import {
   Contrast,
   Download,
   Eye,
+  Lock,
   MapPin,
   Moon,
   Pencil,
@@ -18,6 +19,7 @@ import { useMemo, useRef, useState } from 'react';
 import type { Venue } from '../core/types';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import type { AppSettings } from '../hooks/useSettings';
+import { isSeedVenue } from '../hooks/useVenues';
 
 interface SettingsModalProps {
   isOpen: boolean;
@@ -327,6 +329,7 @@ export function SettingsModal({
               ) : (
                 filteredVenues.map((venue) => {
                   const isConfirming = confirmDeleteId === venue.id;
+                  const readOnlySeed = isSeedVenue(venue.id);
                   return (
                     <div
                       key={venue.id}
@@ -344,51 +347,58 @@ export function SettingsModal({
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => onEditVenue(venue.id)}
-                          className="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2 py-1 text-[11px] font-semibold text-stone-800 transition hover:bg-stone-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-                        >
-                          <Pencil className="h-3 w-3" aria-hidden="true" />
-                          <span>Düzenle</span>
-                        </button>
-
-                        {isConfirming ? (
-                          <div className="flex items-center gap-1">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                onDeleteVenue(venue.id);
-                                setConfirmDeleteId(null);
-                                setStatusMessage({
-                                  type: 'success',
-                                  text: `"${venue.name}" listeden kaldırıldı.`,
-                                });
-                              }}
-                              className="rounded-md bg-rose-700 px-2 py-1 text-[11px] font-bold text-white hover:bg-rose-800"
-                            >
-                              Onayla
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setConfirmDeleteId(null)}
-                              className="rounded-md border border-stone-300 bg-white px-2 py-1 text-[11px] font-semibold text-stone-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-                            >
-                              Vazgeç
-                            </button>
-                          </div>
-                        ) : (
+                      {readOnlySeed ? (
+                        <span className="inline-flex items-center gap-1 rounded-md border border-stone-200 bg-stone-50 px-2 py-1 text-[10px] font-semibold text-stone-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                          <Lock className="h-3 w-3" aria-hidden="true" />
+                          <span>Referans (Salt Okunur)</span>
+                        </span>
+                      ) : (
+                        <div className="flex items-center gap-1.5">
                           <button
                             type="button"
-                            onClick={() => setConfirmDeleteId(venue.id)}
-                            className="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2 py-1 text-[11px] font-semibold text-rose-800 transition hover:bg-rose-50 dark:border-slate-700 dark:bg-slate-800 dark:text-rose-300"
+                            onClick={() => onEditVenue(venue.id)}
+                            className="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2 py-1 text-[11px] font-semibold text-stone-800 transition hover:bg-stone-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                           >
-                            <Trash2 className="h-3 w-3" aria-hidden="true" />
-                            <span>Sil</span>
+                            <Pencil className="h-3 w-3" aria-hidden="true" />
+                            <span>Düzenle</span>
                           </button>
-                        )}
-                      </div>
+
+                          {isConfirming ? (
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onDeleteVenue(venue.id);
+                                  setConfirmDeleteId(null);
+                                  setStatusMessage({
+                                    type: 'success',
+                                    text: `"${venue.name}" listeden kaldırıldı.`,
+                                  });
+                                }}
+                                className="rounded-md bg-rose-700 px-2 py-1 text-[11px] font-bold text-white hover:bg-rose-800"
+                              >
+                                Onayla
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="rounded-md border border-stone-300 bg-white px-2 py-1 text-[11px] font-semibold text-stone-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                              >
+                                Vazgeç
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setConfirmDeleteId(venue.id)}
+                              className="inline-flex items-center gap-1 rounded-md border border-stone-300 bg-white px-2 py-1 text-[11px] font-semibold text-rose-800 transition hover:bg-rose-50 dark:border-slate-700 dark:bg-slate-800 dark:text-rose-300"
+                            >
+                              <Trash2 className="h-3 w-3" aria-hidden="true" />
+                              <span>Sil</span>
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </div>
                   );
                 })
