@@ -151,12 +151,6 @@ npm test
 npm run build
 ```
 
----
-
-## Canlıya Alma (Vercel / Cloudflare Pages)
-
-- **Vercel:** Depoyu bağladığınızda `npm run build` ve `dist` çıktısı otomatik algılanır; SPA yönlendirmesi için kök dizindeki `vercel.json` kullanılır.
-- **Cloudflare Pages:** Build komutu olarak `npm run build`, çıktı dizini olarak `dist` seçin; `public/_redirects` otomatik olarak `dist/_redirects` içine kopyalanır.
 
 ---
 
