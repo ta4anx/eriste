@@ -1,0 +1,21 @@
+# Dependencies & Build Outputs
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Local Tooling & Logs
+.tools
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# OS / Editor Files
+.DS_Store
+Thumbs.db

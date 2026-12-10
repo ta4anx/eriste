@@ -1,0 +1,476 @@
+import { useCallback, useState } from 'react';
+import {
+  FEATURE_KEYS,
+  calculateElevatorQualityFromLabel,
+  calculateRampQualityFromSlope,
+  confirmFeatureActive,
+  isFeatureOptional,
+} from '../core/scoring';
+import type {
+  ElevatorLabel,
+  FeatureAudit,
+  FeatureKey,
+  GuideDogPolicy,
+  UserFeedbackItem,
+  UserProfile,
+  Venue,
+} from '../core/types';
+import seedVenues from '../data/venues.json';
+
+const STORAGE_KEY = 'eriste_venues_v2';
+
+export interface FeatureAuditUpdateInput {
+  exists: boolean;
+  notApplicable?: boolean;
+  qualityScore?: number;
+  measuredSlopePercent?: number;
+  elevatorLabel?: ElevatorLabel;
+}
+
+export interface CreateVenueInput {
+  name: string;
+  category: string;
+  district: string;
+  address: string;
+  lat: number;
+  lng: number;
+  notes?: string;
+  guideDogPolicy?: GuideDogPolicy;
+  features: Record<FeatureKey, FeatureAuditUpdateInput>;
+}
+
+export interface UpdateVenueDetailsInput {
+  name: string;
+  category: string;
+  district: string;
+  address: string;
+  notes?: string;
+  guideDogPolicy?: GuideDogPolicy;
+}
+
+export interface AddFeedbackInput {
+  authorLabel: string;
+  profile: UserProfile;
+  guideDogFriendly?: boolean;
+  comment: string;
+}
+
+function cloneSeedVenues(): Venue[] {
+  return structuredClone(seedVenues) as Venue[];
+}
+
+function normalizeVenue(raw: Partial<Venue>): Venue | null {
+  if (
+    typeof raw !== 'object' ||
+    raw === null ||
+    typeof raw.id !== 'string' ||
+    typeof raw.name !== 'string' ||
+    typeof raw.lat !== 'number' ||
+    typeof raw.lng !== 'number' ||
+    typeof raw.features !== 'object' ||
+    raw.features === null
+  ) {
+    return null;
+  }
+
+  const fallbackDate = '2026-10-26T12:00:00.000Z';
+  const normalizedFeatures = {} as Record<FeatureKey, FeatureAudit>;
+
+  for (const key of FEATURE_KEYS) {
+    const existing = (raw.features as Partial<Record<FeatureKey, FeatureAudit>>)[
+      key
+    ];
+    if (existing && typeof existing.exists === 'boolean') {
+      normalizedFeatures[key] = {
+        exists: existing.exists,
+        qualityScore:
+          typeof existing.qualityScore === 'number' ? existing.qualityScore : 0,
+        lastVerifiedAt:
+          typeof existing.lastVerifiedAt === 'string'
+            ? existing.lastVerifiedAt
+            : fallbackDate,
+        verificationCount:
+          typeof existing.verificationCount === 'number'
+            ? existing.verificationCount
+            : 1,
+        ...(existing.notApplicable && isFeatureOptional(key)
+          ? { notApplicable: true }
+          : {}),
+        ...(typeof existing.measuredSlopePercent === 'number'
+          ? { measuredSlopePercent: existing.measuredSlopePercent }
+          : {}),
+        ...(existing.elevatorLabel
+          ? { elevatorLabel: existing.elevatorLabel }
+          : {}),
+      };
+    } else {
+      normalizedFeatures[key] = {
+        exists: false,
+        qualityScore: 0,
+        lastVerifiedAt: fallbackDate,
+        verificationCount: 1,
+      };
+    }
+  }
+
+  return {
+    id: raw.id,
+    name: raw.name,
+    category: typeof raw.category === 'string' ? raw.category : 'Diğer',
+    district: typeof raw.district === 'string' ? raw.district : 'Merkez',
+    address: typeof raw.address === 'string' ? raw.address : 'Eskişehir',
+    lat: raw.lat,
+    lng: raw.lng,
+    features: normalizedFeatures,
+    guideDogPolicy:
+      raw.guideDogPolicy === 'welcome' ||
+      raw.guideDogPolicy === 'restricted' ||
+      raw.guideDogPolicy === 'unknown'
+        ? raw.guideDogPolicy
+        : 'unknown',
+    feedbacks: Array.isArray(raw.feedbacks) ? raw.feedbacks : [],
+    ...(typeof raw.notes === 'string' && raw.notes.trim()
+      ? { notes: raw.notes.trim() }
+      : {}),
+  };
+}
+
+function parseVenueList(value: unknown): Venue[] | null {
+  if (!Array.isArray(value)) {
+    return null;
+  }
+  const result: Venue[] = [];
+  for (const item of value) {
+    const normalized = normalizeVenue(item as Partial<Venue>);
+    if (!normalized) {
+      return null;
+    }
+    result.push(normalized);
+  }
+  return result;
+}
+
+function loadInitialVenues(): { venues: Venue[]; hasCustomEdits: boolean } {
+  if (typeof window === 'undefined') {
+    return { venues: cloneSeedVenues(), hasCustomEdits: false };
+  }
+
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      return { venues: cloneSeedVenues(), hasCustomEdits: false };
+    }
+    const parsed = parseVenueList(JSON.parse(raw));
+    if (parsed) {
+      return { venues: parsed, hasCustomEdits: true };
+    }
+  } catch {
+    // Bozuk localStorage verisi durumunda seed veriye geri dön
+  }
+
+  return { venues: cloneSeedVenues(), hasCustomEdits: false };
+}
+
+function saveVenuesToStorage(venues: Venue[]): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(venues));
+  } catch {
+    // Depolama kotası veya gizli mod kısıtında sessizce devam et
+  }
+}
+
+function clearVenuesFromStorage(): void {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Sessizce devam et
+  }
+}
+
+function resolveQualityScore(
+  feature: FeatureKey,
+  input: FeatureAuditUpdateInput,
+): number {
+  if (input.notApplicable || !input.exists) {
+    return 0;
+  }
+  if (feature === 'ramp' && typeof input.measuredSlopePercent === 'number') {
+    return calculateRampQualityFromSlope(input.measuredSlopePercent);
+  }
+  if (feature === 'elevator' && input.elevatorLabel) {
+    return calculateElevatorQualityFromLabel(input.elevatorLabel);
+  }
+  if (typeof input.qualityScore === 'number') {
+    return Math.min(100, Math.max(0, input.qualityScore));
+  }
+  return 100;
+}
+
+export function buildFeatureAudit(
+  feature: FeatureKey,
+  input: FeatureAuditUpdateInput,
+  nowIso: string,
+  verificationCount: number,
+): FeatureAudit {
+  const isNA = Boolean(input.notApplicable) && isFeatureOptional(feature);
+  const exists = isNA ? false : input.exists;
+  const qualityScore = resolveQualityScore(feature, {
+    ...input,
+    notApplicable: isNA,
+    exists,
+  });
+
+  return {
+    exists,
+    qualityScore,
+    lastVerifiedAt: nowIso,
+    verificationCount,
+    ...(isNA ? { notApplicable: true } : {}),
+    ...(feature === 'ramp' &&
+    exists &&
+    typeof input.measuredSlopePercent === 'number'
+      ? {
+          measuredSlopePercent:
+            Math.round(Math.abs(input.measuredSlopePercent) * 10) / 10,
+        }
+      : {}),
+    ...(feature === 'elevator' && exists && input.elevatorLabel
+      ? { elevatorLabel: input.elevatorLabel }
+      : {}),
+  };
+}
+
+function createVenueId(name: string): string {
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 28);
+  return `custom-${slug || 'mekan'}-${Date.now().toString(36)}`;
+}
+
+export function useVenues() {
+  const [initialState] = useState(loadInitialVenues);
+  const [venues, setVenues] = useState<Venue[]>(initialState.venues);
+  const [hasCustomEdits, setHasCustomEdits] = useState<boolean>(
+    initialState.hasCustomEdits,
+  );
+
+  const confirmFeature = useCallback(
+    (venueId: string, feature: FeatureKey) => {
+      const now = new Date();
+      setVenues((prev) => {
+        const next = prev.map((venue) => {
+          if (venue.id !== venueId) {
+            return venue;
+          }
+          return {
+            ...venue,
+            features: {
+              ...venue.features,
+              [feature]: confirmFeatureActive(venue.features[feature], now),
+            },
+          };
+        });
+        saveVenuesToStorage(next);
+        return next;
+      });
+      setHasCustomEdits(true);
+    },
+    [],
+  );
+
+  const updateFeatureAudit = useCallback(
+    (venueId: string, feature: FeatureKey, input: FeatureAuditUpdateInput) => {
+      const nowIso = new Date().toISOString();
+      setVenues((prev) => {
+        const next = prev.map((venue) => {
+          if (venue.id !== venueId) {
+            return venue;
+          }
+          const currentAudit = venue.features[feature];
+          const updatedAudit = buildFeatureAudit(
+            feature,
+            input,
+            nowIso,
+            currentAudit.verificationCount + 1,
+          );
+
+          return {
+            ...venue,
+            features: {
+              ...venue.features,
+              [feature]: updatedAudit,
+            },
+          };
+        });
+        saveVenuesToStorage(next);
+        return next;
+      });
+      setHasCustomEdits(true);
+    },
+    [],
+  );
+
+  const addVenue = useCallback((input: CreateVenueInput): Venue => {
+    const nowIso = new Date().toISOString();
+    const features = {} as Record<FeatureKey, FeatureAudit>;
+    for (const key of FEATURE_KEYS) {
+      features[key] = buildFeatureAudit(key, input.features[key], nowIso, 1);
+    }
+
+    const createdVenue: Venue = {
+      id: createVenueId(input.name),
+      name: input.name.trim(),
+      category: input.category,
+      district: input.district.trim() || 'Merkez',
+      address: input.address.trim() || 'Eskişehir',
+      lat: Number(input.lat.toFixed(6)),
+      lng: Number(input.lng.toFixed(6)),
+      features,
+      guideDogPolicy: input.guideDogPolicy ?? 'unknown',
+      feedbacks: [],
+      ...(input.notes?.trim() ? { notes: input.notes.trim() } : {}),
+    };
+
+    setVenues((prev) => {
+      const next = [...prev, createdVenue];
+      saveVenuesToStorage(next);
+      return next;
+    });
+    setHasCustomEdits(true);
+    return createdVenue;
+  }, []);
+
+  const updateVenueDetails = useCallback(
+    (venueId: string, input: UpdateVenueDetailsInput) => {
+      setVenues((prev) => {
+        const next = prev.map((venue) => {
+          if (venue.id !== venueId) {
+            return venue;
+          }
+          return {
+            ...venue,
+            name: input.name.trim(),
+            category: input.category,
+            district: input.district.trim() || 'Merkez',
+            address: input.address.trim() || 'Eskişehir',
+            guideDogPolicy:
+              input.guideDogPolicy ?? venue.guideDogPolicy ?? 'unknown',
+            notes: input.notes?.trim() ? input.notes.trim() : undefined,
+          };
+        });
+        saveVenuesToStorage(next);
+        return next;
+      });
+      setHasCustomEdits(true);
+    },
+    [],
+  );
+
+  const addVenueFeedback = useCallback(
+    (venueId: string, input: AddFeedbackInput) => {
+      const newItem: UserFeedbackItem = {
+        id: `fb-${Date.now().toString(36)}`,
+        authorLabel: input.authorLabel.trim() || 'Ziyaretçi',
+        profile: input.profile,
+        ...(typeof input.guideDogFriendly === 'boolean'
+          ? { guideDogFriendly: input.guideDogFriendly }
+          : {}),
+        comment: input.comment.trim(),
+        createdAt: new Date().toISOString(),
+      };
+
+      setVenues((prev) => {
+        const next = prev.map((venue) => {
+          if (venue.id !== venueId) {
+            return venue;
+          }
+          let nextPolicy = venue.guideDogPolicy ?? 'unknown';
+          if (input.guideDogFriendly === true) {
+            nextPolicy = 'welcome';
+          } else if (input.guideDogFriendly === false) {
+            nextPolicy = 'restricted';
+          }
+
+          return {
+            ...venue,
+            guideDogPolicy: nextPolicy,
+            feedbacks: [newItem, ...(venue.feedbacks ?? [])],
+          };
+        });
+        saveVenuesToStorage(next);
+        return next;
+      });
+      setHasCustomEdits(true);
+    },
+    [],
+  );
+
+  const deleteVenue = useCallback((venueId: string) => {
+    setVenues((prev) => {
+      const next = prev.filter((venue) => venue.id !== venueId);
+      saveVenuesToStorage(next);
+      return next;
+    });
+    setHasCustomEdits(true);
+  }, []);
+
+  const importVenues = useCallback(
+    (
+      rawJson: string,
+    ): { ok: true; count: number } | { ok: false; error: string } => {
+      try {
+        const parsed = parseVenueList(JSON.parse(rawJson));
+        if (!parsed || parsed.length === 0) {
+          return {
+            ok: false,
+            error:
+              'Geçersiz JSON formatı: En az bir geçerli ERİŞTE mekan kaydı içermelidir.',
+          };
+        }
+        saveVenuesToStorage(parsed);
+        setVenues(parsed);
+        setHasCustomEdits(true);
+        return { ok: true, count: parsed.length };
+      } catch {
+        return {
+          ok: false,
+          error: 'JSON dosyası okunamadı. Lütfen geçerli bir yedek seçin.',
+        };
+      }
+    },
+    [],
+  );
+
+  const exportVenuesJson = useCallback(
+    () => JSON.stringify(venues, null, 2),
+    [venues],
+  );
+
+  const resetVenues = useCallback(() => {
+    clearVenuesFromStorage();
+    setVenues(cloneSeedVenues());
+    setHasCustomEdits(false);
+  }, []);
+
+  return {
+    venues,
+    hasCustomEdits,
+    confirmFeature,
+    updateFeatureAudit,
+    addVenue,
+    updateVenueDetails,
+    addVenueFeedback,
+    deleteVenue,
+    importVenues,
+    exportVenuesJson,
+    resetVenues,
+  };
+}

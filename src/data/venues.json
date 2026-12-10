@@ -1,0 +1,1214 @@
+[
+  {
+    "id": "esogu-merkez-kutuphane",
+    "name": "ESOGÜ Prof. Dr. Necati Akgün Merkez Kütüphanesi",
+    "category": "Kütüphane",
+    "district": "ESOGÜ Meşelik",
+    "address": "ESOGÜ Meşelik Kampüsü, Büyükdere Mah., Odunpazarı / Eskişehir",
+    "lat": 39.7495,
+    "lng": 30.4785,
+    "notes": "Kampüs içi düz giriş, engelli asansörü ve geniş çalışma koridorları mevcut.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 5.2,
+        "lastVerifiedAt": "2026-12-08T10:30:00.000Z",
+        "verificationCount": 14
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-12-08T10:30:00.000Z",
+        "verificationCount": 13
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 92,
+        "lastVerifiedAt": "2026-12-08T10:35:00.000Z",
+        "verificationCount": 11
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 100,
+        "elevatorLabel": "green",
+        "lastVerifiedAt": "2026-12-08T10:40:00.000Z",
+        "verificationCount": 12
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-12-08T10:32:00.000Z",
+        "verificationCount": 10
+      },
+      "audio_guidance": {
+        "exists": true,
+        "qualityScore": 88,
+        "lastVerifiedAt": "2026-12-08T10:36:00.000Z",
+        "verificationCount": 9
+      },
+      "braille_menu": {
+        "exists": false,
+        "qualityScore": 0,
+        "notApplicable": true,
+        "lastVerifiedAt": "2026-12-08T10:30:00.000Z",
+        "verificationCount": 5
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 98,
+        "lastVerifiedAt": "2026-12-08T10:45:00.000Z",
+        "verificationCount": 16
+      },
+      "baby_care": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-10-26T09:00:00.000Z",
+        "verificationCount": 4
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-12-08T10:45:00.000Z",
+        "verificationCount": 15
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": [
+      {
+        "id": "fb-1",
+        "authorLabel": "Az Gören Yüksek Lisans Öğrencisi",
+        "profile": "vision",
+        "guideDogFriendly": true,
+        "comment": "Girişten danışmaya hissedilebilir yüzey kesintisiz ve sesli çalışma odaları ayrılmış. Rehber köpekle girişte güvenlik yardımcı oldu.",
+        "createdAt": "2026-12-07T14:20:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "esogu-tip-poliklinik",
+    "name": "ESOGÜ Tıp Fakültesi Poliklinik Girişi",
+    "category": "Kamu Binası",
+    "district": "ESOGÜ Meşelik",
+    "address": "ESOGÜ Meşelik Yerleşkesi, Prof. Dr. Nabi Avcı Cd., Eskişehir",
+    "lat": 39.7478,
+    "lng": 30.4842,
+    "notes": "Poliklinik önü rampa eğimi TS 9111 sınırının biraz üzerinde; asansörler mavi etiketli.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 60,
+        "measuredSlopePercent": 9.4,
+        "lastVerifiedAt": "2026-10-26T11:00:00.000Z",
+        "verificationCount": 19
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 92,
+        "lastVerifiedAt": "2026-10-26T11:00:00.000Z",
+        "verificationCount": 18
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 80,
+        "lastVerifiedAt": "2026-10-26T11:10:00.000Z",
+        "verificationCount": 16
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 80,
+        "elevatorLabel": "blue",
+        "lastVerifiedAt": "2026-10-26T11:15:00.000Z",
+        "verificationCount": 22
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 70,
+        "lastVerifiedAt": "2026-10-26T11:05:00.000Z",
+        "verificationCount": 11
+      },
+      "audio_guidance": {
+        "exists": true,
+        "qualityScore": 60,
+        "lastVerifiedAt": "2026-10-26T11:12:00.000Z",
+        "verificationCount": 10
+      },
+      "braille_menu": {
+        "exists": false,
+        "qualityScore": 0,
+        "notApplicable": true,
+        "lastVerifiedAt": "2026-10-26T11:00:00.000Z",
+        "verificationCount": 6
+      },
+      "quiet_sensory": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-10-26T11:20:00.000Z",
+        "verificationCount": 9
+      },
+      "baby_care": {
+        "exists": true,
+        "qualityScore": 75,
+        "lastVerifiedAt": "2026-10-26T11:20:00.000Z",
+        "verificationCount": 8
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 70,
+        "lastVerifiedAt": "2026-10-26T11:25:00.000Z",
+        "verificationCount": 13
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": [
+      {
+        "id": "fb-2",
+        "authorLabel": "Hasta Refakatçisi",
+        "profile": "elderly",
+        "comment": "Otomatik fotoselli kapı girişte kolaylık sağlıyor ancak yoğun saatlerde bekleme alanı gürültülü ve asansör sesli anonsu bazen kısık.",
+        "createdAt": "2026-11-12T09:40:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "meselik-kampus-kafe",
+    "name": "Meşelik Kampüs Kafe & Fırın",
+    "category": "Kafe",
+    "district": "ESOGÜ Meşelik",
+    "address": "Büyükdere Mah., Atatürk Blv. No: 182, Odunpazarı / Eskişehir",
+    "lat": 39.7532,
+    "lng": 30.4885,
+    "notes": "Giriş rampası çok dik (%14); üst kat oturma alanına asansör bulunmuyor.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 20,
+        "measuredSlopePercent": 14,
+        "lastVerifiedAt": "2026-12-08T14:00:00.000Z",
+        "verificationCount": 7
+      },
+      "accessible_entrance": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-10-26T13:00:00.000Z",
+        "verificationCount": 6
+      },
+      "accessible_wc": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T12:00:00.000Z",
+        "verificationCount": 5
+      },
+      "elevator": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T12:05:00.000Z",
+        "verificationCount": 6
+      },
+      "tactile_paving": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T12:00:00.000Z",
+        "verificationCount": 4
+      },
+      "audio_guidance": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T12:00:00.000Z",
+        "verificationCount": 4
+      },
+      "braille_menu": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-10-26T13:00:00.000Z",
+        "verificationCount": 5
+      },
+      "quiet_sensory": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-10-26T13:00:00.000Z",
+        "verificationCount": 5
+      },
+      "baby_care": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T12:10:00.000Z",
+        "verificationCount": 3
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 65,
+        "lastVerifiedAt": "2026-10-26T13:00:00.000Z",
+        "verificationCount": 9
+      }
+    },
+    "guideDogPolicy": "unknown",
+    "feedbacks": []
+  },
+  {
+    "id": "adalar-porsuk-kafe",
+    "name": "Adalar Porsuk Kahve Evi",
+    "category": "Kafe",
+    "district": "Adalar",
+    "address": "Hoşnudiye Mah., Porsuk Blv. Adalar Sok. No: 14, Tepebaşı / Eskişehir",
+    "lat": 39.7766,
+    "lng": 30.5186,
+    "notes": "Bahçe girişi erişilebilir ve düzayak; ancak tuvaletler alt katta ve asansör yok.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 6.4,
+        "lastVerifiedAt": "2026-12-08T16:20:00.000Z",
+        "verificationCount": 18
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 88,
+        "lastVerifiedAt": "2026-12-08T16:20:00.000Z",
+        "verificationCount": 14
+      },
+      "accessible_wc": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T16:22:00.000Z",
+        "verificationCount": 12
+      },
+      "elevator": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T16:25:00.000Z",
+        "verificationCount": 10
+      },
+      "tactile_paving": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T16:20:00.000Z",
+        "verificationCount": 8
+      },
+      "audio_guidance": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T16:20:00.000Z",
+        "verificationCount": 7
+      },
+      "braille_menu": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-12-08T16:25:00.000Z",
+        "verificationCount": 6
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 72,
+        "lastVerifiedAt": "2026-12-08T16:30:00.000Z",
+        "verificationCount": 9
+      },
+      "baby_care": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-12-08T16:28:00.000Z",
+        "verificationCount": 6
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-12-08T16:30:00.000Z",
+        "verificationCount": 15
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": [
+      {
+        "id": "fb-3",
+        "authorLabel": "Beyaz Baston Kullanıcısı",
+        "profile": "vision",
+        "guideDogFriendly": true,
+        "comment": "Açık teras bölümünde rehber köpeğimle rahat oturduk ve su kabı getirdiler. Ekran okuyucu uyumlu sade QR menüleri var.",
+        "createdAt": "2026-12-05T17:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "koprubasi-anadolu-restoran",
+    "name": "Köprübaşı Anadolu Mutfağı",
+    "category": "Restoran",
+    "district": "Adalar",
+    "address": "İstiklal Mah., Şair Fuzuli Cd. No: 28, Odunpazarı / Eskişehir",
+    "lat": 39.7751,
+    "lng": 30.5208,
+    "notes": "Fiziksel donanımı güçlü; ancak veriler yaklaşık 4 aydır güncellenmediği için güven skoru düşmüş durumda.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 5.8,
+        "lastVerifiedAt": "2026-08-12T10:00:00.000Z",
+        "verificationCount": 9
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-08-12T10:00:00.000Z",
+        "verificationCount": 8
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-08-12T10:05:00.000Z",
+        "verificationCount": 8
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 100,
+        "elevatorLabel": "green",
+        "lastVerifiedAt": "2026-08-12T10:10:00.000Z",
+        "verificationCount": 7
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-08-12T10:05:00.000Z",
+        "verificationCount": 6
+      },
+      "audio_guidance": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-08-12T10:10:00.000Z",
+        "verificationCount": 6
+      },
+      "braille_menu": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-08-12T10:15:00.000Z",
+        "verificationCount": 5
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-08-12T10:20:00.000Z",
+        "verificationCount": 7
+      },
+      "baby_care": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-08-12T10:15:00.000Z",
+        "verificationCount": 5
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-08-12T10:20:00.000Z",
+        "verificationCount": 10
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": []
+  },
+  {
+    "id": "espark-avm",
+    "name": "Espark Alışveriş Merkezi",
+    "category": "AVM",
+    "district": "Espark / Hoşnudiye",
+    "address": "Hoşnudiye Mah., Kızılcıklı Mahmut Pehlivan Cd. No: 12, Tepebaşı / Eskişehir",
+    "lat": 39.7824,
+    "lng": 30.5112,
+    "notes": "Tüm girişlerde düşük eğimli rampa, yeşil etiketli asansörler ve her katta engelli WC/bebek bakım odası.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 4.5,
+        "lastVerifiedAt": "2026-12-09T09:15:00.000Z",
+        "verificationCount": 34
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 100,
+        "lastVerifiedAt": "2026-12-09T09:15:00.000Z",
+        "verificationCount": 30
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 96,
+        "lastVerifiedAt": "2026-12-09T09:20:00.000Z",
+        "verificationCount": 29
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 100,
+        "elevatorLabel": "green",
+        "lastVerifiedAt": "2026-12-09T09:22:00.000Z",
+        "verificationCount": 31
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 92,
+        "lastVerifiedAt": "2026-12-09T09:18:00.000Z",
+        "verificationCount": 22
+      },
+      "audio_guidance": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-12-09T09:22:00.000Z",
+        "verificationCount": 24
+      },
+      "braille_menu": {
+        "exists": true,
+        "qualityScore": 80,
+        "lastVerifiedAt": "2026-12-09T09:25:00.000Z",
+        "verificationCount": 14
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 65,
+        "lastVerifiedAt": "2026-12-09T09:30:00.000Z",
+        "verificationCount": 18
+      },
+      "baby_care": {
+        "exists": true,
+        "qualityScore": 98,
+        "lastVerifiedAt": "2026-12-09T09:25:00.000Z",
+        "verificationCount": 25
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 92,
+        "lastVerifiedAt": "2026-12-09T09:30:00.000Z",
+        "verificationCount": 27
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": [
+      {
+        "id": "fb-4",
+        "authorLabel": "Tekerlekli Sandalye Kullanıcısı",
+        "profile": "wheelchair",
+        "guideDogFriendly": true,
+        "comment": "Geniş fotoselli kapılar, sesli kat anonslu asansörler ve danışmada yönlendirme desteği mevcut. Rehber köpek girişi serbest.",
+        "createdAt": "2026-12-09T13:10:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "kanatli-avm",
+    "name": "Kanatlı Alışveriş Merkezi",
+    "category": "AVM",
+    "district": "Merkez / Doktorlar",
+    "address": "İstiklal Mah., İsmet İnönü 1. Cd. No: 36, Odunpazarı / Eskişehir",
+    "lat": 39.7782,
+    "lng": 30.515,
+    "notes": "Merkezi konum; asansör sarı etiketli ve engelli WC verisi eski olduğu için yeniden denetim bekliyor.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 7.1,
+        "lastVerifiedAt": "2026-10-26T15:00:00.000Z",
+        "verificationCount": 16
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-10-26T15:00:00.000Z",
+        "verificationCount": 15
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 70,
+        "lastVerifiedAt": "2026-08-12T14:30:00.000Z",
+        "verificationCount": 12
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 45,
+        "elevatorLabel": "yellow",
+        "lastVerifiedAt": "2026-10-26T15:05:00.000Z",
+        "verificationCount": 18
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 55,
+        "lastVerifiedAt": "2026-10-26T15:02:00.000Z",
+        "verificationCount": 9
+      },
+      "audio_guidance": {
+        "exists": true,
+        "qualityScore": 70,
+        "lastVerifiedAt": "2026-10-26T15:05:00.000Z",
+        "verificationCount": 11
+      },
+      "braille_menu": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-10-26T15:10:00.000Z",
+        "verificationCount": 6
+      },
+      "quiet_sensory": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-10-26T15:15:00.000Z",
+        "verificationCount": 8
+      },
+      "baby_care": {
+        "exists": true,
+        "qualityScore": 65,
+        "lastVerifiedAt": "2026-10-26T15:10:00.000Z",
+        "verificationCount": 10
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 75,
+        "lastVerifiedAt": "2026-10-26T15:15:00.000Z",
+        "verificationCount": 14
+      }
+    },
+    "guideDogPolicy": "unknown",
+    "feedbacks": []
+  },
+  {
+    "id": "doktorlar-tas-firin-kafe",
+    "name": "Doktorlar Caddesi Taş Fırın & Kafe",
+    "category": "Kafe",
+    "district": "Merkez / Doktorlar",
+    "address": "Hoşnudiye Mah., İsmet İnönü 1. Cd. No: 68, Tepebaşı / Eskişehir",
+    "lat": 39.7796,
+    "lng": 30.5138,
+    "notes": "Girişte iki yüksek basamak mevcut ve rampa yok; iç oturma alanı dar.",
+    "features": {
+      "ramp": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T11:00:00.000Z",
+        "verificationCount": 9
+      },
+      "accessible_entrance": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T11:00:00.000Z",
+        "verificationCount": 8
+      },
+      "accessible_wc": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T11:05:00.000Z",
+        "verificationCount": 8
+      },
+      "elevator": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-10-26T12:00:00.000Z",
+        "verificationCount": 5
+      },
+      "tactile_paving": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T11:00:00.000Z",
+        "verificationCount": 6
+      },
+      "audio_guidance": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T11:00:00.000Z",
+        "verificationCount": 5
+      },
+      "braille_menu": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T11:05:00.000Z",
+        "verificationCount": 6
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 60,
+        "lastVerifiedAt": "2026-12-08T11:10:00.000Z",
+        "verificationCount": 5
+      },
+      "baby_care": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T11:00:00.000Z",
+        "verificationCount": 4
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 50,
+        "lastVerifiedAt": "2026-12-08T11:10:00.000Z",
+        "verificationCount": 7
+      }
+    },
+    "guideDogPolicy": "restricted",
+    "feedbacks": [
+      {
+        "id": "fb-5",
+        "authorLabel": "Görme Engelli Ziyaretçi",
+        "profile": "vision",
+        "guideDogFriendly": false,
+        "comment": "İç alan çok dar olduğu gerekçesiyle rehber köpekle giriş konusunda tereddüt yaşandı ve basamaklar işaretsiz.",
+        "createdAt": "2026-11-28T11:05:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "haller-cay-kitap-kafe",
+    "name": "Haller Avlu Çay & Kitap Kafe",
+    "category": "Kafe",
+    "district": "Espark / Haller",
+    "address": "Hoşnudiye Mah., Haller Gençlik Merkezi Yanı No: 5, Tepebaşı / Eskişehir",
+    "lat": 39.7812,
+    "lng": 30.5103,
+    "notes": "Zemin kat avlu girişi çok rahat ve bebek bakım alanı mevcut; engelli WC kapısı dar.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 3.8,
+        "lastVerifiedAt": "2026-12-08T13:10:00.000Z",
+        "verificationCount": 14
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-12-08T13:10:00.000Z",
+        "verificationCount": 13
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 40,
+        "lastVerifiedAt": "2026-10-26T14:00:00.000Z",
+        "verificationCount": 11
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 80,
+        "elevatorLabel": "blue",
+        "lastVerifiedAt": "2026-10-26T14:05:00.000Z",
+        "verificationCount": 9
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 75,
+        "lastVerifiedAt": "2026-10-26T14:00:00.000Z",
+        "verificationCount": 7
+      },
+      "audio_guidance": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-10-26T14:05:00.000Z",
+        "verificationCount": 6
+      },
+      "braille_menu": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-12-08T13:15:00.000Z",
+        "verificationCount": 8
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 92,
+        "lastVerifiedAt": "2026-12-08T13:20:00.000Z",
+        "verificationCount": 12
+      },
+      "baby_care": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-12-08T13:15:00.000Z",
+        "verificationCount": 12
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-12-08T13:20:00.000Z",
+        "verificationCount": 13
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": [
+      {
+        "id": "fb-6",
+        "authorLabel": "Ebeveyn Ziyaretçi",
+        "profile": "stroller",
+        "guideDogFriendly": true,
+        "comment": "Avlu girişi eşiksiz, müzik seviyesi düşük ve bebek arabasıyla manevra çok rahat.",
+        "createdAt": "2026-12-06T15:45:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "tepebasi-belediyesi",
+    "name": "Tepebaşı Belediyesi Hizmet Binası",
+    "category": "Kamu Binası",
+    "district": "Espark / Hoşnudiye",
+    "address": "Hoşnudiye Mah., Şahin Cd. No: 84, Tepebaşı / Eskişehir",
+    "lat": 39.7835,
+    "lng": 30.5065,
+    "notes": "Erişilebilirlik standartlarına uygun giriş, yönlendirme ve çoklu asansör sistemi.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 5,
+        "lastVerifiedAt": "2026-12-08T09:00:00.000Z",
+        "verificationCount": 21
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 98,
+        "lastVerifiedAt": "2026-12-08T09:00:00.000Z",
+        "verificationCount": 20
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-12-08T09:05:00.000Z",
+        "verificationCount": 17
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 100,
+        "elevatorLabel": "green",
+        "lastVerifiedAt": "2026-12-08T09:10:00.000Z",
+        "verificationCount": 20
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 96,
+        "lastVerifiedAt": "2026-12-08T09:02:00.000Z",
+        "verificationCount": 18
+      },
+      "audio_guidance": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-12-08T09:10:00.000Z",
+        "verificationCount": 19
+      },
+      "braille_menu": {
+        "exists": false,
+        "qualityScore": 0,
+        "notApplicable": true,
+        "lastVerifiedAt": "2026-12-08T09:00:00.000Z",
+        "verificationCount": 8
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 88,
+        "lastVerifiedAt": "2026-12-08T09:15:00.000Z",
+        "verificationCount": 14
+      },
+      "baby_care": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-12-08T09:12:00.000Z",
+        "verificationCount": 11
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 92,
+        "lastVerifiedAt": "2026-12-08T09:15:00.000Z",
+        "verificationCount": 16
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": [
+      {
+        "id": "fb-7",
+        "authorLabel": "Görme Engelli Vatandaş",
+        "profile": "vision",
+        "guideDogFriendly": true,
+        "comment": "Dış kapıdan danışma bankosuna ve asansörlere taktil yüzey tam; asansörlerde Türkçe sesli kat bildirimi ve Braille tuşlar aktif.",
+        "createdAt": "2026-12-08T10:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "il-halk-kutuphanesi",
+    "name": "Eskişehir İl Halk Kütüphanesi",
+    "category": "Kütüphane",
+    "district": "Merkez / Köprübaşı",
+    "address": "İstiklal Mah., Reşadiye Esnaf Sok. No: 10, Odunpazarı / Eskişehir",
+    "lat": 39.7746,
+    "lng": 30.5236,
+    "notes": "Giriş rampası TS 9111 uyumlu; engelli WC son 45 gündür teyit edilmedi.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 6.1,
+        "lastVerifiedAt": "2026-12-08T11:30:00.000Z",
+        "verificationCount": 15
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 92,
+        "lastVerifiedAt": "2026-12-08T11:30:00.000Z",
+        "verificationCount": 14
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-10-26T10:00:00.000Z",
+        "verificationCount": 12
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 100,
+        "elevatorLabel": "green",
+        "lastVerifiedAt": "2026-10-26T10:05:00.000Z",
+        "verificationCount": 14
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 88,
+        "lastVerifiedAt": "2026-12-08T11:32:00.000Z",
+        "verificationCount": 11
+      },
+      "audio_guidance": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-10-26T10:05:00.000Z",
+        "verificationCount": 10
+      },
+      "braille_menu": {
+        "exists": false,
+        "qualityScore": 0,
+        "notApplicable": true,
+        "lastVerifiedAt": "2026-12-08T11:30:00.000Z",
+        "verificationCount": 6
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 96,
+        "lastVerifiedAt": "2026-12-08T11:35:00.000Z",
+        "verificationCount": 15
+      },
+      "baby_care": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T09:30:00.000Z",
+        "verificationCount": 4
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-12-08T11:35:00.000Z",
+        "verificationCount": 13
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": []
+  },
+  {
+    "id": "buyuksehir-belediye-ek-bina",
+    "name": "Eskişehir Büyükşehir Belediyesi Taşbaşı Hizmet Binası",
+    "category": "Kamu Binası",
+    "district": "Merkez / Arifiye",
+    "address": "Arifiye Mah., İki Eylül Cd. No: 53, Odunpazarı / Eskişehir",
+    "lat": 39.7712,
+    "lng": 30.5224,
+    "notes": "Asansör kırmızı etiket nedeniyle geçici bakım uyarısı almıştı; güncel saha kontrolü önemli.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 7.2,
+        "lastVerifiedAt": "2026-10-26T09:30:00.000Z",
+        "verificationCount": 14
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-10-26T09:30:00.000Z",
+        "verificationCount": 12
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 80,
+        "lastVerifiedAt": "2026-10-26T09:35:00.000Z",
+        "verificationCount": 10
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 0,
+        "elevatorLabel": "red",
+        "lastVerifiedAt": "2026-12-08T08:45:00.000Z",
+        "verificationCount": 16
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 78,
+        "lastVerifiedAt": "2026-10-26T09:32:00.000Z",
+        "verificationCount": 10
+      },
+      "audio_guidance": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-12-08T08:45:00.000Z",
+        "verificationCount": 9
+      },
+      "braille_menu": {
+        "exists": false,
+        "qualityScore": 0,
+        "notApplicable": true,
+        "lastVerifiedAt": "2026-10-26T09:30:00.000Z",
+        "verificationCount": 5
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 80,
+        "lastVerifiedAt": "2026-10-26T09:40:00.000Z",
+        "verificationCount": 9
+      },
+      "baby_care": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T09:00:00.000Z",
+        "verificationCount": 5
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-10-26T09:40:00.000Z",
+        "verificationCount": 11
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": []
+  },
+  {
+    "id": "omm-meydan-kafe",
+    "name": "Odunpazarı Sanat & Kahve Durağı",
+    "category": "Kafe",
+    "district": "Odunpazarı",
+    "address": "Paşa Mah., Atatürk Blv. No: 121 (OMM Çevresi), Odunpazarı / Eskişehir",
+    "lat": 39.7642,
+    "lng": 30.5245,
+    "notes": "Modern müze aksında düzayak giriş, kaliteli engelli WC ve mavi etiketli asansör.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 5.9,
+        "lastVerifiedAt": "2026-12-08T15:00:00.000Z",
+        "verificationCount": 19
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 96,
+        "lastVerifiedAt": "2026-12-08T15:00:00.000Z",
+        "verificationCount": 17
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 92,
+        "lastVerifiedAt": "2026-12-08T15:05:00.000Z",
+        "verificationCount": 15
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 80,
+        "elevatorLabel": "blue",
+        "lastVerifiedAt": "2026-10-26T16:00:00.000Z",
+        "verificationCount": 11
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 86,
+        "lastVerifiedAt": "2026-12-08T15:02:00.000Z",
+        "verificationCount": 13
+      },
+      "audio_guidance": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-10-26T16:00:00.000Z",
+        "verificationCount": 11
+      },
+      "braille_menu": {
+        "exists": true,
+        "qualityScore": 95,
+        "lastVerifiedAt": "2026-12-08T15:08:00.000Z",
+        "verificationCount": 12
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 94,
+        "lastVerifiedAt": "2026-12-08T15:10:00.000Z",
+        "verificationCount": 15
+      },
+      "baby_care": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-10-26T16:05:00.000Z",
+        "verificationCount": 9
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-12-08T15:10:00.000Z",
+        "verificationCount": 17
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": [
+      {
+        "id": "fb-8",
+        "authorLabel": "Sanatsever Ziyaretçi",
+        "profile": "vision",
+        "guideDogFriendly": true,
+        "comment": "Braille ve sesli betimlemeli menü/rehber desteği örnek düzeyde. Giriş tamamen eşiksiz ve akustik çok sakin.",
+        "createdAt": "2026-12-08T15:30:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "odunpazari-konak-restoran",
+    "name": "Tarihi Odunpazarı Konak Çibörek Evi",
+    "category": "Restoran",
+    "district": "Odunpazarı",
+    "address": "Orta Mah., Beyler Sok. No: 9, Odunpazarı / Eskişehir",
+    "lat": 39.7634,
+    "lng": 30.5264,
+    "notes": "Tarihi ahşap konak; portatif rampa çok dik (%15.2), üst kat için asansör ve engelli WC yok.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 20,
+        "measuredSlopePercent": 15.2,
+        "lastVerifiedAt": "2026-10-26T13:30:00.000Z",
+        "verificationCount": 8
+      },
+      "accessible_entrance": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-10-26T13:30:00.000Z",
+        "verificationCount": 7
+      },
+      "accessible_wc": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T13:00:00.000Z",
+        "verificationCount": 6
+      },
+      "elevator": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T13:05:00.000Z",
+        "verificationCount": 6
+      },
+      "tactile_paving": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T13:00:00.000Z",
+        "verificationCount": 5
+      },
+      "audio_guidance": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T13:00:00.000Z",
+        "verificationCount": 5
+      },
+      "braille_menu": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T13:10:00.000Z",
+        "verificationCount": 5
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 70,
+        "lastVerifiedAt": "2026-10-26T13:35:00.000Z",
+        "verificationCount": 8
+      },
+      "baby_care": {
+        "exists": false,
+        "qualityScore": 0,
+        "lastVerifiedAt": "2026-08-12T13:10:00.000Z",
+        "verificationCount": 4
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 55,
+        "lastVerifiedAt": "2026-10-26T13:35:00.000Z",
+        "verificationCount": 10
+      }
+    },
+    "guideDogPolicy": "unknown",
+    "feedbacks": []
+  },
+  {
+    "id": "odunpazari-kultur-kutuphane",
+    "name": "Odunpazarı Yunus Emre Kültür Merkezi & Kütüphanesi",
+    "category": "Kütüphane",
+    "district": "Odunpazarı",
+    "address": "Arifiye Mah., Atatürk Cd. No: 74, Odunpazarı / Eskişehir",
+    "lat": 39.7672,
+    "lng": 30.5218,
+    "notes": "Rampa TS 9111 üst sınırında (%7.9); veriler 120 gündür güncellenmediği için teyit gerekiyor.",
+    "features": {
+      "ramp": {
+        "exists": true,
+        "qualityScore": 100,
+        "measuredSlopePercent": 7.9,
+        "lastVerifiedAt": "2026-08-12T11:00:00.000Z",
+        "verificationCount": 10
+      },
+      "accessible_entrance": {
+        "exists": true,
+        "qualityScore": 88,
+        "lastVerifiedAt": "2026-08-12T11:00:00.000Z",
+        "verificationCount": 9
+      },
+      "accessible_wc": {
+        "exists": true,
+        "qualityScore": 85,
+        "lastVerifiedAt": "2026-08-12T11:05:00.000Z",
+        "verificationCount": 9
+      },
+      "elevator": {
+        "exists": true,
+        "qualityScore": 80,
+        "elevatorLabel": "blue",
+        "lastVerifiedAt": "2026-08-12T11:10:00.000Z",
+        "verificationCount": 8
+      },
+      "tactile_paving": {
+        "exists": true,
+        "qualityScore": 82,
+        "lastVerifiedAt": "2026-08-12T11:02:00.000Z",
+        "verificationCount": 8
+      },
+      "audio_guidance": {
+        "exists": true,
+        "qualityScore": 80,
+        "lastVerifiedAt": "2026-08-12T11:10:00.000Z",
+        "verificationCount": 7
+      },
+      "braille_menu": {
+        "exists": false,
+        "qualityScore": 0,
+        "notApplicable": true,
+        "lastVerifiedAt": "2026-08-12T11:00:00.000Z",
+        "verificationCount": 4
+      },
+      "quiet_sensory": {
+        "exists": true,
+        "qualityScore": 90,
+        "lastVerifiedAt": "2026-08-12T11:20:00.000Z",
+        "verificationCount": 10
+      },
+      "baby_care": {
+        "exists": true,
+        "qualityScore": 70,
+        "lastVerifiedAt": "2026-08-12T11:15:00.000Z",
+        "verificationCount": 5
+      },
+      "seating_space": {
+        "exists": true,
+        "qualityScore": 88,
+        "lastVerifiedAt": "2026-08-12T11:20:00.000Z",
+        "verificationCount": 11
+      }
+    },
+    "guideDogPolicy": "welcome",
+    "feedbacks": []
+  }
+]
