@@ -15,6 +15,7 @@ import { AddVenueModal } from './components/AddVenueModal';
 import { AuditModal } from './components/AuditModal';
 import { EditVenueModal } from './components/EditVenueModal';
 import { ExplorePanel } from './components/ExplorePanel';
+import { LegalView } from './components/LegalView';
 import { MapView } from './components/MapView';
 import { ProfileSelector } from './components/ProfileSelector';
 import { SettingsModal } from './components/SettingsModal';
@@ -56,6 +57,8 @@ export function App() {
   } | null>(null);
   const [editingVenueId, setEditingVenueId] = useState<string | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isLegalOpen, setIsLegalOpen] = useState(false);
+  const [isFooterVisible, setIsFooterVisible] = useState(true);
 
   const [isPickingLocation, setIsPickingLocation] = useState(false);
   const [draftCoordinates, setDraftCoordinates] = useState<{
@@ -195,6 +198,8 @@ export function App() {
     }
   };
 
+  const isMapVisible = appMode === 'contribute' || mobileExploreTab === 'map';
+
   return (
     <>
       {/* Ekran Okuyucu Canlı Bildirim Bölgesi */}
@@ -214,6 +219,7 @@ export function App() {
           initialMode={appMode}
           onStart={handleStartFromWelcome}
           onOpenSettings={() => setIsSettingsOpen(true)}
+          onOpenLegal={() => setIsLegalOpen(true)}
         />
       ) : (
         <div className="flex h-screen w-full flex-col overflow-hidden bg-stone-50 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
@@ -225,30 +231,31 @@ export function App() {
           </a>
 
           {/* Üst Bar */}
-          <header className="z-[600] border-b border-stone-200 bg-white px-3 py-2.5 dark:border-slate-800 dark:bg-slate-900 sm:px-5">
-            <div className="flex flex-col gap-2.5 xl:flex-row xl:items-center xl:justify-between">
-              <div className="flex flex-wrap items-center justify-between gap-2.5">
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setShowWelcome(true)}
-                    title="Karşılama ekranına dön"
-                    className="flex items-center gap-2 rounded-lg pr-1 text-left transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                  >
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-white dark:bg-slate-100 dark:text-slate-950">
-                      <Compass className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <span className="block text-sm font-bold leading-none tracking-tight text-stone-950 dark:text-white">
-                        ERİŞTE
-                      </span>
-                      <span className="mt-0.5 block text-[10px] font-medium text-stone-500 dark:text-slate-400">
-                        Eskişehir Endeksi
-                      </span>
-                    </div>
-                  </button>
+          <header className="z-[600] border-b border-stone-200 bg-white px-2.5 py-2 dark:border-slate-800 dark:bg-slate-900 sm:px-5 sm:py-2.5">
+            <div className="flex flex-col gap-2 xl:flex-row xl:items-center xl:justify-between">
+              {/* Satır 1: Logo + Mod Geçişi + Aksiyonlar (Mobilde tek satırda taşmadan hizalı) */}
+              <div className="flex items-center justify-between gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowWelcome(true)}
+                  title="Karşılama ekranına dön"
+                  className="flex shrink-0 items-center gap-2 rounded-lg text-left transition hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                >
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900 text-white dark:bg-slate-100 dark:text-slate-950">
+                    <Compass className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <span className="block text-sm font-bold leading-none tracking-tight text-stone-950 dark:text-white">
+                      ERİŞTE
+                    </span>
+                    <span className="mt-0.5 hidden text-[10px] font-medium text-stone-500 dark:text-slate-400 sm:block">
+                      Eskişehir Endeksi
+                    </span>
+                  </div>
+                </button>
 
-                  {/* Mod Geçiş Anahtarı: Keşfet vs Saha Katkısı */}
+                <div className="flex items-center gap-1.5">
+                  {/* Mod Geçiş Anahtarı */}
                   <nav
                     aria-label="Görünüm modu"
                     className="inline-flex rounded-lg border border-stone-200 bg-stone-100/90 p-0.5 dark:border-slate-800 dark:bg-slate-800"
@@ -257,13 +264,13 @@ export function App() {
                       type="button"
                       aria-current={appMode === 'explore' ? 'page' : undefined}
                       onClick={() => handleSwitchMode('explore')}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:px-2.5 sm:text-xs ${
                         appMode === 'explore'
                           ? 'bg-white text-stone-950 shadow-sm dark:bg-slate-950 dark:text-white'
                           : 'text-stone-600 hover:text-stone-950 dark:text-slate-300 dark:hover:text-white'
                       }`}
                     >
-                      <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Search className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                       <span>Keşfet</span>
                     </button>
                     <button
@@ -272,52 +279,54 @@ export function App() {
                         appMode === 'contribute' ? 'page' : undefined
                       }
                       onClick={() => handleSwitchMode('contribute')}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                      className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:px-2.5 sm:text-xs ${
                         appMode === 'contribute'
                           ? 'bg-white text-stone-950 shadow-sm dark:bg-slate-950 dark:text-white'
                           : 'text-stone-600 hover:text-stone-950 dark:text-slate-300 dark:hover:text-white'
                       }`}
                     >
                       <ClipboardCheck
-                        className="h-3.5 w-3.5"
+                        className="h-3 w-3 sm:h-3.5 sm:w-3.5"
                         aria-hidden="true"
                       />
-                      <span>Saha Katkısı</span>
+                      <span className="sm:hidden">Katkı</span>
+                      <span className="hidden sm:inline">Saha Katkısı</span>
                     </button>
                   </nav>
-                </div>
 
-                {/* Mobil Sağ Aksiyonlar */}
-                <div className="flex items-center gap-1.5 xl:hidden">
+                  {/* Mobil Sağ Aksiyonlar */}
                   {appMode === 'contribute' && (
                     <button
                       type="button"
                       onClick={handleStartAddVenue}
-                      className="inline-flex items-center gap-1 rounded-lg bg-stone-900 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-stone-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:bg-slate-100 dark:text-slate-950"
+                      aria-label="Yeni mekan ekle"
+                      title="Yeni Mekan Ekle"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg bg-stone-900 px-2 text-xs font-semibold text-white transition hover:bg-stone-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:bg-slate-100 dark:text-slate-950 xl:hidden"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Yeni Mekan</span>
+                      <span className="hidden sm:inline">Yeni Mekan</span>
                     </button>
                   )}
+
                   <button
                     type="button"
                     onClick={() => setIsSettingsOpen(true)}
                     aria-label="Erişilebilirlik ve demo ayarlarını aç"
                     title="Ayarlar"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-stone-300 bg-white text-stone-800 transition hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-stone-300 bg-white text-stone-800 transition hover:bg-stone-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 xl:hidden"
                   >
                     <Settings className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2.5">
+              {/* Satır 2: Profil Seçici + Masaüstü Sağ Aksiyonlar */}
+              <div className="flex items-center justify-between gap-2.5">
                 <ProfileSelector
                   selectedProfile={selectedProfile}
                   onSelectProfile={handleSelectProfile}
                 />
 
-                {/* Masaüstü Sağ Aksiyonlar */}
                 <div className="hidden items-center gap-2 xl:flex">
                   {appMode === 'contribute' && (
                     <button
@@ -411,6 +420,7 @@ export function App() {
                 selectedVenueId={selectedVenueId}
                 onSelectVenue={handleSelectVenue}
                 mode={appMode}
+                isVisible={isMapVisible}
                 isPickingLocation={isPickingLocation}
                 draftCoordinates={draftCoordinates}
                 onPickLocation={handlePickLocation}
@@ -472,7 +482,7 @@ export function App() {
                 )}
             </div>
 
-            {/* Mekan Detay Çekmecesi (Keşfet ve Saha Katkısı moduna göre farklılaşır) */}
+            {/* Mekan Detay Çekmecesi */}
             <VenueDrawer
               venue={selectedVenue}
               selectedProfile={selectedProfile}
@@ -490,24 +500,38 @@ export function App() {
             />
           </main>
 
-          {/* KVKK & Şeffaflık Altbilgi */}
-          <footer className="z-[600] border-t border-stone-200 bg-white px-3 py-2 text-[11px] text-stone-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 sm:px-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span>
-                <strong className="font-semibold text-stone-700 dark:text-slate-300">
-                  KVKK &amp; Şeffaflık:
-                </strong>{' '}
-                Kişisel veri tutulmaz; kayıtlar yalnızca tarayıcınızda saklanır.
-                Skorlar topluluk ve sensör tabanlı tahmini erişilebilirlik
-                endeksidir.
-              </span>
-              <span className="hidden sm:inline">
-                {appMode === 'explore'
-                  ? 'Ziyaretçi Keşif Görünümü'
-                  : 'Saha Katkısı & Denetim Görünümü'}
-              </span>
-            </div>
-          </footer>
+          {/* Kapatılabilir KVKK & Şeffaflık Altbilgisi */}
+          {isFooterVisible && (
+            <footer className="z-[600] border-t border-stone-200 bg-white px-3 py-1.5 text-[11px] text-stone-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 sm:px-5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span className="truncate">
+                    <strong className="font-semibold text-stone-800 dark:text-slate-200">
+                      KVKK &amp; Şeffaflık:
+                    </strong>{' '}
+                    Kişisel veri tutulmaz; skorlar tahmini endekstir.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setIsLegalOpen(true)}
+                    className="shrink-0 font-semibold text-stone-900 underline underline-offset-2 hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:text-slate-200 dark:hover:text-blue-400"
+                  >
+                    Yasal &amp; KVKK Detayı
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsFooterVisible(false)}
+                  aria-label="KVKK alt bilgi çubuğunu gizle"
+                  title="Alan kazanmak için gizle (Ayarlar'dan her zaman erişilebilir)"
+                  className="shrink-0 rounded p-1 text-stone-400 transition hover:bg-stone-100 hover:text-stone-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </footer>
+          )}
         </div>
       )}
 
@@ -558,7 +582,10 @@ export function App() {
           resetVenues();
           announce('Tüm mekan verileri başlangıç durumuna sıfırlandı.');
         }}
+        onOpenLegal={() => setIsLegalOpen(true)}
       />
+
+      <LegalView isOpen={isLegalOpen} onClose={() => setIsLegalOpen(false)} />
     </>
   );
 }

@@ -2,6 +2,7 @@ import {
   Compass,
   Crosshair,
   MapPin,
+  Maximize2,
   Navigation,
   Sliders,
   X,
@@ -38,6 +39,7 @@ import {
   type FeatureAuditUpdateInput,
   buildFeatureAudit,
 } from '../hooks/useVenues';
+import { InclinometerModal } from './InclinometerModal';
 
 interface AddVenueModalProps {
   isOpen: boolean;
@@ -128,6 +130,8 @@ function AddVenueModalContent({
     baby_care: { exists: false, qualityScore: 80 },
     seating_space: { exists: true, qualityScore: 80 },
   });
+
+  const [isAdvInclinometerOpen, setIsAdvInclinometerOpen] = useState(false);
 
   const inclinometer = useInclinometer(
     featureInputs.ramp.measuredSlopePercent ?? 6.0,
@@ -544,22 +548,32 @@ function AddVenueModalContent({
                               inclinometer.activeSlopePercent,
                             )}
                           </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              inclinometer.setIsSimulationMode(
-                                !inclinometer.isSimulationMode,
-                              )
-                            }
-                            className="inline-flex items-center gap-1 rounded border border-stone-300 bg-white px-2 py-0.5 text-[11px] font-medium text-stone-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-                          >
-                            <Sliders className="h-3 w-3" aria-hidden="true" />
-                            <span>
-                              {inclinometer.isSimulationMode
-                                ? 'Sensör Modu'
-                                : 'Elle Ayarla'}
-                            </span>
-                          </button>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setIsAdvInclinometerOpen(true)}
+                              className="inline-flex items-center gap-1 rounded bg-stone-900 px-2 py-0.5 text-[11px] font-semibold text-white dark:bg-slate-100 dark:text-slate-950"
+                            >
+                              <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                              <span>Sensörle Ölç</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                inclinometer.setIsSimulationMode(
+                                  !inclinometer.isSimulationMode,
+                                )
+                              }
+                              className="inline-flex items-center gap-1 rounded border border-stone-300 bg-white px-2 py-0.5 text-[11px] font-medium text-stone-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                            >
+                              <Sliders className="h-3 w-3" aria-hidden="true" />
+                              <span>
+                                {inclinometer.isSimulationMode
+                                  ? 'Sensör Modu'
+                                  : 'Elle Ayarla'}
+                              </span>
+                            </button>
+                          </div>
                         </div>
 
                         <input
@@ -706,6 +720,15 @@ function AddVenueModalContent({
           </div>
         </form>
       </div>
+      <InclinometerModal
+        isOpen={isAdvInclinometerOpen}
+        initialSlopePercent={inclinometer.activeSlopePercent}
+        onClose={() => setIsAdvInclinometerOpen(false)}
+        onConfirmSlope={(slope) => {
+          inclinometer.setIsSimulationMode(true);
+          inclinometer.setSimulatedSlopePercent(slope);
+        }}
+      />
     </div>
   );
 }

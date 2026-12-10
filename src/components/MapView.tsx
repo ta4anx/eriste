@@ -25,6 +25,7 @@ interface MapViewProps {
   selectedVenueId: string | null;
   onSelectVenue: (venueId: string) => void;
   mode?: AppMode;
+  isVisible?: boolean;
   isPickingLocation?: boolean;
   draftCoordinates?: { lat: number; lng: number } | null;
   onPickLocation?: (lat: number, lng: number) => void;
@@ -101,12 +102,14 @@ function MapController({
   onPickLocation,
   selectedVenueId,
   mode,
+  isVisible,
   venues,
 }: {
   isPickingLocation: boolean;
   onPickLocation?: (lat: number, lng: number) => void;
   selectedVenueId: string | null;
   mode: AppMode;
+  isVisible: boolean;
   venues: Venue[];
 }) {
   const map = useMap();
@@ -120,11 +123,25 @@ function MapController({
   });
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      map.invalidateSize();
-    }, 80);
-    return () => window.clearTimeout(timer);
-  }, [map, selectedVenueId, mode]);
+    const container = map.getContainer();
+    const invalidate = () => {
+      map.invalidateSize({ animate: false });
+    };
+
+    const timer = window.setTimeout(invalidate, 80);
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(() => {
+        invalidate();
+      });
+      observer.observe(container);
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      observer?.disconnect();
+    };
+  }, [map, selectedVenueId, mode, isVisible]);
 
   useEffect(() => {
     if (!selectedVenueId) {
@@ -145,6 +162,7 @@ export function MapView({
   selectedVenueId,
   onSelectVenue,
   mode = 'explore',
+  isVisible = true,
   isPickingLocation = false,
   draftCoordinates = null,
   onPickLocation,
@@ -195,6 +213,7 @@ export function MapView({
           onPickLocation={onPickLocation}
           selectedVenueId={selectedVenueId}
           mode={mode}
+          isVisible={isVisible}
           venues={venues}
         />
 

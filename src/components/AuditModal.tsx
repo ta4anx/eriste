@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   Check,
   Compass,
+  Maximize2,
   Minus,
   Sliders,
   Smartphone,
@@ -18,6 +19,7 @@ import type { ElevatorLabel, FeatureKey, Venue } from '../core/types';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import { useInclinometer } from '../hooks/useInclinometer';
 import type { FeatureAuditUpdateInput } from '../hooks/useVenues';
+import { InclinometerModal } from './InclinometerModal';
 
 interface AuditModalProps {
   venue: Venue | null;
@@ -97,6 +99,8 @@ function AuditModalContent({
   const [elevatorLabel, setElevatorLabel] = useState<ElevatorLabel>(
     currentAudit.elevatorLabel ?? 'green',
   );
+
+  const [isAdvInclinometerOpen, setIsAdvInclinometerOpen] = useState(false);
 
   const inclinometer = useInclinometer(
     currentAudit.measuredSlopePercent ?? 6.0,
@@ -261,6 +265,24 @@ function AuditModalContent({
           {/* Rampa Eğim Ölçer + Simülasyon */}
           {availability === 'exists' && feature === 'ramp' && (
             <div className="space-y-3 rounded-xl border border-stone-200 bg-stone-50 p-4 dark:border-slate-800 dark:bg-slate-800/60">
+              {/* Gelişmiş Yüzen Eğim Ölçer Başlatıcısı */}
+              <button
+                type="button"
+                onClick={() => setIsAdvInclinometerOpen(true)}
+                className="flex w-full items-center justify-between gap-2 rounded-lg border border-stone-900 bg-stone-900 px-3.5 py-2.5 text-left text-xs font-semibold text-white transition hover:bg-stone-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:border-slate-200 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white"
+              >
+                <div>
+                  <div className="font-bold">
+                    Gelişmiş Eğim Ölçer (Yüzen Pencere)
+                  </div>
+                  <div className="text-[11px] opacity-80">
+                    Yüz üstü / yatay / dik tutuş, sıfır kalibrasyonu ve onaylı
+                    ölçüm kilidi
+                  </div>
+                </div>
+                <Maximize2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </button>
+
               <div className="flex items-center justify-between gap-3 rounded-lg border border-stone-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
                 <div className="flex items-center gap-2">
                   <Sliders
@@ -568,6 +590,15 @@ function AuditModalContent({
           </div>
         </form>
       </div>
+      <InclinometerModal
+        isOpen={isAdvInclinometerOpen}
+        initialSlopePercent={inclinometer.activeSlopePercent}
+        onClose={() => setIsAdvInclinometerOpen(false)}
+        onConfirmSlope={(slope) => {
+          inclinometer.setIsSimulationMode(true);
+          inclinometer.setSimulatedSlopePercent(slope);
+        }}
+      />
     </div>
   );
 }

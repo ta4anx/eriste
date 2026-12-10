@@ -24,6 +24,7 @@ interface WelcomeScreenProps {
   initialMode: AppMode;
   onStart: (profile: UserProfile, mode: AppMode) => void;
   onOpenSettings: () => void;
+  onOpenLegal: () => void;
 }
 
 const PROFILE_ITEMS: Array<{
@@ -42,6 +43,7 @@ export function WelcomeScreen({
   initialMode,
   onStart,
   onOpenSettings,
+  onOpenLegal,
 }: WelcomeScreenProps) {
   const [chosenMode, setChosenMode] = useState<AppMode>(initialMode);
 
@@ -343,7 +345,13 @@ export function WelcomeScreen({
             KVKK &amp; Şeffaflık: Kişisel veri toplanmaz; tercihler ve saha
             kayıtları yalnızca tarayıcınızda tutulur.
           </span>
-          <span>TS 9111 &amp; WCAG 2.1 AA İlkeleriyle Tasarlandı</span>
+          <button
+            type="button"
+            onClick={onOpenLegal}
+            className="font-semibold text-stone-700 underline underline-offset-2 hover:text-stone-950 dark:text-slate-300 dark:hover:text-white"
+          >
+            Yasal, KVKK &amp; Standartlar Beyanı
+          </button>
         </div>
       </footer>
     </div>

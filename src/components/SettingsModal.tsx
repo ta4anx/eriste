@@ -6,6 +6,7 @@ import {
   Moon,
   Pencil,
   RotateCcw,
+  Scale,
   Search,
   Trash2,
   Type,
@@ -35,6 +36,7 @@ interface SettingsModalProps {
     rawJson: string,
   ) => { ok: true; count: number } | { ok: false; error: string };
   onResetVenues: () => void;
+  onOpenLegal: () => void;
 }
 
 interface ToggleRowProps {
@@ -102,6 +104,7 @@ export function SettingsModal({
   onExportJson,
   onImportJson,
   onResetVenues,
+  onOpenLegal,
 }: SettingsModalProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null);
   useDialogFocus(dialogRef, isOpen, onClose);
@@ -460,6 +463,27 @@ export function SettingsModal({
                 </button>
               )}
             </div>
+          </section>
+
+          {/* 4. Yasal Uyumluluk & KVKK */}
+          <section
+            aria-label="Yasal uyumluluk ve KVKK"
+            className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-200 pt-4 dark:border-slate-800"
+          >
+            <div className="text-xs text-stone-600 dark:text-slate-400">
+              KVKK, cihaz sensör izinleri, TS 9111 ve WCAG 2.1 AA detayları
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenLegal();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-800 transition hover:bg-stone-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            >
+              <Scale className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Yasal, KVKK &amp; Uyumluluk Sayfası</span>
+            </button>
           </section>
         </div>
       </div>
